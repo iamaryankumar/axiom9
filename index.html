@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXIOM/9 — Human Augmentation Foundry</title>
+<meta name="description" content="Concept landing page for next-generation cybernetic augmentations.">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23d8ff3e' d='M16 2l14 14-14 14L2 16z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080c;--panel:#0e1118;--line:#252b38;--text:#e9edf5;--muted:#9aa4b8;
+  --acid:#d8ff3e;--cyan:#41e8ff;--red:#ff4d6d;
+  --head:'Chakra Petch',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--body:'Inter',system-ui,sans-serif;
+  --cut:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--body);overflow-x:hidden}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.skip{position:absolute;left:16px;top:-80px;background:var(--acid);color:#000;padding:10px 16px;z-index:99}
+.skip:focus{top:12px}
+h1,h2,h3{font-family:var(--head);line-height:1.08;text-transform:uppercase}
+h2{font-size:clamp(1.9rem,4.5vw,3.2rem);margin-bottom:14px}
+.tag{font:500 .75rem var(--mono);letter-spacing:.16em;color:var(--cyan);text-transform:uppercase;margin-bottom:12px}
+.lead{color:var(--muted);max-width:56ch}
+section{padding:96px 0;border-top:1px solid var(--line)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(7,8,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:700 1.25rem var(--head);text-decoration:none;letter-spacing:.08em}
+.logo span{color:var(--acid)}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{font:500 .8rem var(--mono);text-transform:uppercase;text-decoration:none;color:var(--muted);padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--text);border-color:var(--acid)}
+#menu{display:none;background:none;border:1px solid var(--line);padding:8px 14px;font:500 .75rem var(--mono);cursor:pointer}
+#progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acid);transform:scaleX(0);transform-origin:left}
+
+.btn{display:inline-block;background:var(--acid);color:#07080c;border:0;padding:14px 26px;font:700 .9rem var(--head);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;clip-path:var(--cut);cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--cyan)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line);clip-path:none}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--cyan)}
+.btn:focus-visible{clip-path:none}
+
+/* hero */
+.hero{position:relative;border:0;padding:0;min-height:calc(100svh - 64px);display:grid;align-items:center;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding:32px 0}
+h1{font-size:clamp(2.2rem,min(11vw,5vw + 1rem,10vh),5.2rem);overflow-wrap:break-word;margin-bottom:22px}
+h1 em{font-style:normal;color:var(--acid);display:block;position:relative;width:fit-content;max-width:100%}
+h1 em::before,h1 em::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none}
+h1 em::before{color:var(--cyan);animation:glitch 5s steps(1) infinite}
+h1 em::after{color:var(--red);animation:glitch 5s .08s steps(1) infinite reverse}
+@keyframes glitch{0%,92%,100%{opacity:0}93%{opacity:.8;transform:translate(-4px,1px);clip-path:inset(12% 0 55% 0)}96%{opacity:.8;transform:translate(4px,-1px);clip-path:inset(60% 0 8% 0)}98%{opacity:0}}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.stats{display:flex;flex-wrap:wrap;gap:36px;margin-top:36px}
+.stats dt{font:400 .72rem var(--mono);color:var(--muted);text-transform:uppercase}
+.stats dd{font:700 1.8rem var(--head)}
+.stats div{display:flex;flex-direction:column-reverse}
+
+/* figure */
+.figure{position:relative;max-width:min(420px,max(280px,48vh));width:100%;margin-inline:auto}
+.figure svg{width:100%;height:auto;display:block}
+.scan{animation:scan 4.5s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(440px)}}
+.node{position:absolute;width:44px;height:44px;translate:-50% -50%;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+.node::before{content:"";width:14px;height:14px;rotate:45deg;background:var(--bg);border:2px solid var(--cyan);transition:.2s}
+.node[aria-pressed=true]::before{background:var(--acid);border-color:var(--acid);box-shadow:0 0 18px var(--acid);scale:1.3}
+.readout{border:1px solid var(--line);background:rgba(14,17,24,.92);padding:14px 16px;font:400 .8rem/1.6 var(--mono);min-height:84px}
+.readout b{color:var(--acid);display:block;text-transform:uppercase}
+
+/* catalog */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0}
+.chip{background:none;border:1px solid var(--line);padding:9px 18px;font:500 .78rem var(--mono);text-transform:uppercase;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;list-style:none}
+.card{background:var(--panel);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,translate .2s}
+.card:hover{border-color:var(--cyan);translate:0 -4px}
+.card.on{border-color:var(--acid);box-shadow:inset 0 3px 0 var(--acid)}
+.card h3{font-size:1.35rem}
+.card p{color:var(--muted);font-size:.93rem;flex:1}
+.meta{display:flex;justify-content:space-between;gap:8px;font:400 .72rem var(--mono);color:var(--muted);text-transform:uppercase}
+.card .btn{width:100%}
+.card[hidden]{display:none}
+.card.on .btn{background:var(--panel);color:var(--acid);box-shadow:inset 0 0 0 1px var(--acid);clip-path:none}
+
+/* lab */
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:28px;min-width:0}
+.panel h3{font-size:1.1rem;margin-bottom:18px}
+#loadout{list-style:none}
+#loadout li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+#loadout button{background:none;border:1px solid var(--line);padding:4px 10px;font:400 .72rem var(--mono);cursor:pointer}
+#loadout button:hover{border-color:var(--red);color:var(--red)}
+.meter{margin-bottom:22px}
+.meter div:first-child{display:flex;justify-content:space-between;font:400 .8rem var(--mono);margin-bottom:8px}
+.track{height:10px;background:#1b202b;overflow:hidden}
+.fill{height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:var(--cyan);transition:transform .45s,background .3s}
+.bad .fill{background:var(--red)}
+.bad output{color:var(--red)}
+#status{font:500 .85rem var(--mono);padding:14px;border-left:3px solid var(--acid);background:#12161f;margin-bottom:18px}
+#status.bad{border-color:var(--red)}
+.total{font:700 2rem var(--head);margin-bottom:18px}
+
+/* protocol */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px;list-style:none;counter-reset:s}
+.steps li{background:var(--bg);padding:26px;counter-increment:s}
+.steps li::before{content:"0" counter(s);font:700 2.2rem var(--head);color:var(--acid)}
+.steps h3{font-size:1.05rem;margin:14px 0 8px}
+.steps p{color:var(--muted);font-size:.9rem}
+details{border-bottom:1px solid var(--line);padding:18px 0;max-width:780px}
+summary{cursor:pointer;font:500 1.05rem var(--head)}
+details p{color:var(--muted);margin-top:10px}
+.faq{margin-top:56px}
+
+/* form */
+.access{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font:500 .78rem var(--mono);text-transform:uppercase}
+input,select{background:var(--panel);border:1px solid var(--line);padding:13px;min-width:0;width:100%}
+[aria-invalid=true]{border-color:var(--red)}
+.err{color:var(--red);text-transform:none;min-height:1.2em}
+#done{font-family:var(--mono);color:var(--acid)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font:400 .78rem var(--mono)}
+
+.reveal{opacity:0;translate:0 24px;transition:opacity .6s,translate .6s}
+.reveal.in{opacity:1;translate:0 0}
+
+@media (max-width:860px){
+  #menu{display:block}
+  nav ul{display:none;position:absolute;left:0;right:0;top:64px;background:var(--bg);flex-direction:column;gap:0;padding:8px 16px 16px;border-bottom:1px solid var(--line)}
+  nav ul.open{display:flex}
+  nav a{display:block;padding:14px 0}
+  .hero .wrap,.lab,.access{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:1fr 1fr}
+  section:not(.hero){padding:64px 0}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.stats{gap:22px}.panel{padding:20px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;translate:0 0}
+}
+</style>
+<noscript><style>.reveal{opacity:1;translate:0 0}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">AXIOM<span>/9</span></a>
+    <nav aria-label="Primary">
+      <button id="menu" aria-expanded="false" aria-controls="links">MENU</button>
+      <ul id="links">
+        <li><a href="#augments">Augments</a></li>
+        <li><a href="#lab">Build Lab</a></li>
+        <li><a href="#protocol">Protocol</a></li>
+        <li><a href="#access">Access</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" id="top" aria-labelledby="title">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="tag">Human augmentation foundry // est. 2089</p>
+      <h1 id="title">Outgrow your <em data-text="factory settings">factory settings</em></h1>
+      <p class="lead">Neural, optical and motor augmentations engineered to fit one body: yours. Design a build, watch what it costs you, then decide how far to go.</p>
+      <div class="actions">
+        <a class="btn" href="#lab">Design your build</a>
+        <a class="btn ghost" href="#augments">Browse augments</a>
+      </div>
+      <dl class="stats">
+        <div><dt>Augments</dt><dd>6</dd></div>
+        <div><dt>Power budget</dt><dd>100 W</dd></div>
+        <div><dt>Humanity floor</dt><dd>40%</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="figure">
+        <svg viewBox="0 0 400 480" role="img" aria-label="Wireframe of an augmented human torso">
+          <g fill="none" stroke="#41e8ff" stroke-width="1.5" opacity=".75">
+            <path d="M200 30C150 30 128 70 130 118C132 162 152 190 172 204V232L92 262L62 330L48 460M200 30C250 30 272 70 270 118C268 162 248 190 228 204V232L308 262L338 330L352 460"/>
+            <path d="M104 300L118 400L112 460M296 300L282 400L288 460M172 232L200 262L228 232M200 262V460"/>
+            <path d="M200 30V120L228 140L222 180L200 196M228 140L268 128M222 180L248 178" stroke="#d8ff3e"/>
+            <path d="M200 290L252 282L262 330L200 346M200 372L246 368M200 402L240 400M200 432L236 432" opacity=".6"/>
+            <circle cx="232" cy="112" r="15" stroke="#d8ff3e"/><circle cx="232" cy="112" r="5" fill="#d8ff3e"/>
+            <path d="M152 112H180"/><circle cx="200" cy="316" r="24"/><circle cx="200" cy="316" r="11" stroke="#d8ff3e"/>
+          </g>
+          <path class="scan" d="M40 20H360" stroke="#d8ff3e" opacity=".5"/>
+        </svg>
+        <button class="node" style="left:50%;top:13%" data-id="cortex" aria-label="Inspect Cortex Mesh" aria-pressed="true"></button>
+        <button class="node" style="left:58%;top:23.3%" data-id="optic" aria-label="Inspect Halcyon Optics" aria-pressed="false"></button>
+        <button class="node" style="left:50%;top:48%" data-id="spine" aria-label="Inspect Vagus Regulator" aria-pressed="false"></button>
+        <button class="node" style="left:50%;top:66%" data-id="heart" aria-label="Inspect Ember Core" aria-pressed="false"></button>
+        <button class="node" style="left:19%;top:66%" data-id="arm" aria-label="Inspect Atlas Forearm" aria-pressed="false"></button>
+        <button class="node" style="left:81%;top:66%" data-id="skin" aria-label="Inspect Veil Dermis" aria-pressed="false"></button>
+      </div>
+      <p class="readout" id="readout" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="augments" aria-labelledby="h-aug">
+  <div class="wrap reveal">
+    <p class="tag">01 // Catalog</p>
+    <h2 id="h-aug">Choose your upgrades</h2>
+    <p class="lead">Every augment draws power and trades away a little of what you started with.</p>
+    <div class="filters" role="group" aria-label="Filter augments by system">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="neural" aria-pressed="false">Neural</button>
+      <button class="chip" data-f="sensory" aria-pressed="false">Sensory</button>
+      <button class="chip" data-f="body" aria-pressed="false">Body</button>
+    </div>
+    <ul class="grid" id="cards"></ul>
+    <noscript><p>Enable JavaScript to browse the catalog and use the Build Lab.</p></noscript>
+  </div>
+</section>
+
+<section id="lab" aria-labelledby="h-lab">
+  <div class="wrap reveal">
+    <p class="tag">02 // Build Lab</p>
+    <h2 id="h-lab">Know the trade-off</h2>
+    <p class="lead">Stay within 100 W and keep at least 40% humanity, or the surgeons will refuse the build. Your loadout is saved on this device.</p>
+    <div class="lab">
+      <div class="panel">
+        <h3>Your loadout</h3>
+        <ul id="loadout"></ul>
+      </div>
+      <div class="panel">
+        <h3>Vitals</h3>
+        <div class="meter" id="m-power">
+          <div><span>Power draw</span><output id="v-power"></output></div>
+          <div class="track" aria-hidden="true"><div class="fill"></div></div>
+        </div>
+        <div class="meter" id="m-human">
+          <div><span>Humanity retained</span><output id="v-human"></output></div>
+          <div class="track" aria-hidden="true"><div class="fill"></div></div>
+        </div>
+        <p id="status" role="status"></p>
+        <p class="total" id="total"></p>
+        <button class="btn" id="reset" type="button">Clear build</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="protocol" aria-labelledby="h-pro">
+  <div class="wrap reveal">
+    <p class="tag">03 // Protocol</p>
+    <h2 id="h-pro">From baseline to beyond</h2>
+    <ol class="steps">
+      <li><h3>Scan</h3><p>A full-body map records nerve paths, bone density and rejection risk.</p></li>
+      <li><h3>Simulate</h3><p>Your digital twin runs the build for a thousand virtual days.</p></li>
+      <li><h3>Install</h3><p>Surgical teams fit one system at a time, with recovery between each.</p></li>
+      <li><h3>Calibrate</h3><p>Firmware adapts to your signals until the hardware feels like you.</p></li>
+    </ol>
+    <div class="faq">
+      <h3>Questions people ask first</h3>
+      <details><summary>Can an augment be removed?</summary><p>External and dermal systems, yes. Neural mesh integrates with tissue and is treated as permanent.</p></details>
+      <details><summary>Who owns the data my implants record?</summary><p>You do. It stays on the device unless you export it.</p></details>
+      <details><summary>Is any of this real?</summary><p>No. AXIOM/9 is a fictional concept built as a front-end design project.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="access" aria-labelledby="h-acc">
+  <div class="wrap access reveal">
+    <div>
+      <p class="tag">04 // Access</p>
+      <h2 id="h-acc">Request a consultation</h2>
+      <p class="lead">Your current build is counted with the request. This is a demo, so your details are not sent or saved.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Name<input name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></label>
+      <label>Timeline<select name="when"><option>Within 3 months</option><option>This year</option><option>Just exploring</option></select></label>
+      <button class="btn" type="submit">Send request</button>
+      <p id="done" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">AXIOM/9 is a fictional brand. Concept project, 2026.</div></footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const AUG = [
+  {id:'cortex',name:'Cortex Mesh',type:'neural',w:34,h:18,price:48000,desc:'A woven neural lattice for faster recall and silent device control.'},
+  {id:'spine',name:'Vagus Regulator',type:'neural',w:16,h:9,price:19500,desc:'Tunes stress response and sleep cycles from the base of the neck.'},
+  {id:'optic',name:'Halcyon Optics',type:'sensory',w:22,h:12,price:27000,desc:'Low-light and thermal vision with a heads-up overlay you can switch off.'},
+  {id:'skin',name:'Veil Dermis',type:'sensory',w:12,h:8,price:14000,desc:'A synthetic skin layer that senses pressure, heat and air chemistry.'},
+  {id:'arm',name:'Atlas Forearm',type:'body',w:38,h:21,price:36000,desc:'Carbon-titanium limb with fine motor precision and heavy lift capacity.'},
+  {id:'heart',name:'Ember Core',type:'body',w:20,h:16,price:52000,desc:'An assistive cardiac pump that holds output steady under extreme load.'}
+];
+const byId = id => AUG.find(a => a.id === id);
+const money = n => '$' + n.toLocaleString('en-US');
+
+let build = new Set();
+try { build = new Set(JSON.parse(localStorage.getItem('axiom-build') || '[]').filter(byId)); } catch {}
+
+/* catalog */
+$('#cards').innerHTML = AUG.map(a => `
+  <li class="card" data-id="${a.id}" data-type="${a.type}">
+    <div class="meta"><span>${a.type}</span><span>${money(a.price)}</span></div>
+    <h3>${a.name}</h3><p>${a.desc}</p>
+    <div class="meta"><span>Draws ${a.w} W</span><span>Humanity −${a.h}%</span></div>
+    <button class="btn" type="button" data-toggle="${a.id}"></button>
+  </li>`).join('');
+
+function render() {
+  const items = AUG.filter(a => build.has(a.id));
+  const sum = k => items.reduce((t, a) => t + a[k], 0);
+  const power = sum('w'), human = 100 - sum('h');
+
+  $$('.card').forEach(c => {
+    const on = build.has(c.dataset.id), b = c.querySelector('button');
+    c.classList.toggle('on', on);
+    b.textContent = on ? 'Installed — remove' : 'Add to build';
+    b.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + byId(c.dataset.id).name);
+  });
+  $('#loadout').innerHTML = items.length
+    ? items.map(a => `<li><span>${a.name}</span><button type="button" data-remove="${a.id}" aria-label="Remove ${a.name}">Remove</button></li>`).join('')
+    : '<li><span>Nothing installed. <a href="#augments">Pick an augment.</a></span></li>';
+
+  const meter = (id, out, scale, text, bad) => {
+    $(id).classList.toggle('bad', bad);
+    $(id + ' .fill').style.transform = `scaleX(${Math.max(0, Math.min(scale, 1))})`;
+    $(out).textContent = text;
+  };
+  meter('#m-power', '#v-power', power / 100, `${power} / 100 W`, power > 100);
+  meter('#m-human', '#v-human', human / 100, `${human}%`, human < 40);
+
+  const problems = [];
+  if (power > 100) problems.push(`over power by ${power - 100} W`);
+  if (human < 40) problems.push(`humanity ${40 - human}% below the floor`);
+  $('#status').classList.toggle('bad', problems.length > 0);
+  $('#status').textContent = problems.length ? 'Build rejected: ' + problems.join(', ') + '.'
+    : items.length ? 'Build approved for surgery.' : 'Baseline human. Awaiting input.';
+  $('#total').textContent = money(sum('price'));
+  try { localStorage.setItem('axiom-build', JSON.stringify([...build])); } catch {}
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-toggle]'), r = e.target.closest('[data-remove]');
+  if (t) { const id = t.dataset.toggle; build.has(id) ? build.delete(id) : build.add(id); render(); }
+  if (r) { build.delete(r.dataset.remove); render(); $('#reset').focus({preventScroll:true}); }
+});
+$('#reset').addEventListener('click', () => { build.clear(); render(); });
+
+$$('.chip').forEach(chip => chip.addEventListener('click', () => {
+  $$('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
+  $$('.card').forEach(c => c.hidden = chip.dataset.f !== 'all' && c.dataset.type !== chip.dataset.f);
+}));
+
+/* hero hotspots */
+function inspect(id) {
+  const a = byId(id);
+  $$('.node').forEach(n => n.setAttribute('aria-pressed', n.dataset.id === id));
+  $('#readout').innerHTML = `<b>${a.name}</b>${a.desc}`;
+}
+$$('.node').forEach(n => n.addEventListener('click', () => inspect(n.dataset.id)));
+inspect('cortex');
+
+/* mobile menu */
+const menu = $('#menu'), links = $('#links');
+const setMenu = open => { links.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); menu.textContent = open ? 'CLOSE' : 'MENU'; };
+menu.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menu.focus(); } });
+
+/* scroll progress + active nav */
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#progress').style.transform = `scaleX(${max ? scrollY / max : 0})`;
+  let current = '';
+  $$('main section[id]').forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) current = s.id; });
+  $$('#links a').forEach(a => a.hash === '#' + current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+}
+addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -40px'});
+$$('.reveal').forEach(el => io.observe(el));
+
+/* form */
+const form = $('#form');
+function check(input) {
+  const msg = input.validity.valueMissing || !input.value.trim() ? `Enter your ${input.name}.`
+    : input.validity.typeMismatch || (input.type === 'email' && !/^\S+@\S+\.\S+$/.test(input.value)) ? 'Enter a valid email address.' : '';
+  input.setAttribute('aria-invalid', !!msg);
+  $('#e-' + input.name).textContent = msg;
+  return !msg;
+}
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const bad = [...form.querySelectorAll('input')].filter(i => !check(i));
+  if (bad.length) { $('#done').textContent = ''; bad[0].focus(); return; }
+  $('#done').textContent = `Demo request accepted, ${form.elements.name.value.trim()}. Augments attached: ${build.size}.`;
+  form.reset();
+});
+form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') check(e.target); });
+
+/* neural network canvas: pauses offscreen and for reduced motion */
+const cv = $('#net'), cx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
+let pts = [], W = 0, H = 0, raf = 0, visible = true;
+const mouse = {x:-999, y:-999};
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d,0,0,d,0,0);
+  pts = Array.from({length: Math.min(80, W * H / 14000 | 0)}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35}));
+  draw();
+}
+function line(a, b, max, rgb) {
+  const d = Math.hypot(a.x-b.x, a.y-b.y);
+  if (d < max) { cx.strokeStyle = `rgba(${rgb},${(1-d/max)*.5})`; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke(); }
+}
+function draw() {
+  cx.clearRect(0,0,W,H); cx.fillStyle = '#41e8ff';
+  pts.forEach((p,i) => { cx.fillRect(p.x,p.y,2,2); for (let j=i+1;j<pts.length;j++) line(p,pts[j],120,'65,232,255'); line(p,mouse,170,'216,255,62'); });
+}
+function tick() {
+  pts.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x<0||p.x>W) p.vx*=-1; if (p.y<0||p.y>H) p.vy*=-1; });
+  draw(); raf = requestAnimationFrame(tick);
+}
+function run() { cancelAnimationFrame(raf); if (visible && !still.matches && !document.hidden) raf = requestAnimationFrame(tick); }
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(cv);
+document.addEventListener('visibilitychange', run);
+still.addEventListener('change', run);
+$('#top').addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX-r.left; mouse.y = e.clientY-r.top; });
+$('#top').addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+let timer; addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { if (cv.clientWidth !== W) size(); }, 150); });
+size(); render();
+})();
+</script>
+</body>
+</html>
